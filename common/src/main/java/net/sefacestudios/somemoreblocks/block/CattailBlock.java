@@ -2,7 +2,6 @@ package net.sefacestudios.somemoreblocks.block;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
-import net.minecraft.tags.FluidTags;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.LevelReader;
@@ -52,7 +51,7 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
 
     BlockPos soilPos = pos.below();
     for (Direction direction : Direction.Plane.HORIZONTAL) {
-      if (level.getFluidState(soilPos.relative(direction)).is(FluidTags.WATER)) {
+      if (level.getFluidState(soilPos.relative(direction)).is(Fluids.WATER)) {
         return true;
       }
     }
@@ -77,6 +76,6 @@ public class CattailBlock extends DoublePlantBlock implements SimpleWaterloggedB
   @NotNull
   @Override
   public FluidState getFluidState(BlockState state) {
-    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource(false) : super.getFluidState(state);
+    return state.getValue(WATERLOGGED) ? Fluids.WATER.getSource() : super.getFluidState(state);
   }
 }

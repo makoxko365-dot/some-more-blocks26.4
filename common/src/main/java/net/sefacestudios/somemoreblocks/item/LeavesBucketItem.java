@@ -7,6 +7,7 @@ import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResult;
@@ -189,7 +190,6 @@ public class LeavesBucketItem extends SolidBucketItem {
     Level level = ctx.getLevel();
     BlockPos pos = ctx.getClickedPos();
     BlockState state = level.getBlockState(pos);
-    SoundType soundType = state.getSoundType();
     BlockPos relativePos = placeContext.getClickedPos();
     BlockState relativeBlock = level.getBlockState(relativePos);
     Direction direction = ctx.getHorizontalDirection().getOpposite();
@@ -200,7 +200,7 @@ public class LeavesBucketItem extends SolidBucketItem {
       this.placeBlock(placeContext, relativeBlock.setValue(LeafLitterBlock.AMOUNT, relativeBlock.getValue(LeafLitterBlock.AMOUNT) + 1));
     }
 
-    level.playSound(player, pos, this.getPlaceSound(state), SoundSource.BLOCKS, (soundType.getVolume() + 1.0F) / 2.0F, soundType.getPitch() * 0.8F);
+    level.playSound(player, pos, SoundEvents.LEAF_LITTER_PLACE, SoundSource.BLOCKS, 1.0F, 0.8F);
     level.gameEvent(GameEvent.BLOCK_PLACE, pos, GameEvent.Context.of(player, state));
   }
 }

@@ -2,6 +2,7 @@ package net.sefacestudios.somemoreblocks.mixin;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
+import net.minecraft.sounds.SoundEvents;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.LevelAccessor;
@@ -43,6 +44,6 @@ public abstract class LeafLitterPickupMixin {
   }
 
   public Optional<SoundEvent> smb$bucket$getPickupSound() {
-    return Optional.of(SoundType.LEAF_LITTER.getBreakSound());
+    return Optional.of(SoundEvents.LEAF_LITTER_BREAK);
   }
 }
